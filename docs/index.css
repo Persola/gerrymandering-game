@@ -2,7 +2,7 @@
   --bg-color: #fff;
   --panel-color: #fff;
   --font-color: #000;
-  --font-family: 'Trebuchet MS', sans-serif;
+  --font-family: "Trebuchet MS", sans-serif;
   --panel-width: 320px;
   --subtle-color: #999;
   --district-border-width: 5px;
@@ -13,6 +13,62 @@ body {
   color: var(--font-color);
   font-family: var(--font-family);
   font-size: 20px;
+}
+
+#modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 8;
+}
+
+#modal {
+  z-index: 9;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 16em;
+  width: 40em;
+  background-color: #fff;
+  border: 4px solid #445;
+  visibility: visible;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 12px;
+}
+
+.modalText {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: rgb(221, 221, 200);
+  color: rgb(0, 0, 0);
+  padding: 12px;
+}
+
+.modalButton {
+  flex: 0 0 auto;
+  width: 200px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 4px;
+  background-color: rgb(144, 113, 201);
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  align-self: center;
 }
 
 #columnWrapper {
@@ -150,10 +206,10 @@ body {
 }
 
 .voterAffiliation.party0 {
-  width: 36px;  /* circular and square affiliation match in area */
+  width: 36px; /* circular and square affiliation match in area */
   height: 36px;
   border-radius: 20px;
-  margin: calc(10px - var(--district-border-width))  auto;
+  margin: calc(10px - var(--district-border-width)) auto;
 }
 
 .voterAffiliation.party1 {
@@ -226,7 +282,8 @@ body {
   height: 1px;
 }
 
-.controlLine>input,select {  
+.controlLine > input,
+select {
   border: 1px solid #888;
   margin-left: 6px;
   background-color: var(--bg-color);
@@ -252,15 +309,16 @@ body {
   outline: 2px solid var(--font-color);
 }
 
-select {  
+select {
   width: 60px;
 }
 
-input[type=color] {  
+input[type="color"] {
   width: 50px;
 }
 
-#percentParty0,#percentParty1 {  
+#percentParty0,
+#percentParty1 {
   width: 52px;
 }
 
@@ -271,13 +329,13 @@ input[type=color] {
 .regenerateButton {
   display: block;
   width: 292px;
-	cursor: pointer;
-	padding: 6px 12px;
-	text-decoration: none;
+  cursor: pointer;
+  padding: 6px 12px;
+  text-decoration: none;
   text-align: center;
   font-size: 22px;
 }
 .regenerateButton:active {
-	position: relative;
-	top: 1px;
+  position: relative;
+  top: 1px;
 }

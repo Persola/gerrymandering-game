@@ -1,11 +1,25 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <meta charset="utf-8">
-    <link rel="stylesheet" href="index.css">
-    <style class="dynamicStyleEl"> </style>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="index.css" />
+    <style class="dynamicStyleEl"></style>
   </head>
   <body>
+    <div id="modalOverlay"></div>
+    <div id="modal">
+      <div class="modalText">
+        Gerrymandering, defined in the contexts of representative electoral
+        systems, is the political manipulation of electoral district boundaries
+        to advantage a party, group, or socioeconomic class within the
+        constituency. The manipulation may involve "cracking" (diluting the
+        voting power of the opposing party's supporters across many districts)
+        or "packing" (concentrating the opposing party's voting power in one
+        district to reduce their voting power in other districts).
+        Gerrymandering can also be used to protect incumbents.
+      </div>
+      <div class="modalButton">Go to game</div>
+    </div>
     <div id="columnWrapper">
       <div id="controls">
         <div class="controlLine partyColorControlLine">
@@ -23,7 +37,7 @@
             value="#e48003"
             class="partyColorPicker"
             list="partyColorOptions"
-          >
+          />
           <input
             type="color"
             id="party1color"
@@ -31,16 +45,26 @@
             value="#a866a8"
             class="partyColorPicker"
             list="partyColorOptions"
-          >
-          <span id="timer" class="controlLine">
-            [timer]
-          </span>
+          />
+          <span id="timer" class="controlLine"> [timer] </span>
         </div>
         <div class="regenerativeControls">
           <div class="controlLine">
             <label>Voters' Party Split </label>
-            <input type="text" id="percentParty0" name="percentParty0" class="party0" value="0.5" />
-            <input type="text" id="percentParty1" name="percentParty1" class="party1" value="0.5" />
+            <input
+              type="text"
+              id="percentParty0"
+              name="percentParty0"
+              class="party0"
+              value="0.5"
+            />
+            <input
+              type="text"
+              id="percentParty1"
+              name="percentParty1"
+              class="party1"
+              value="0.5"
+            />
           </div>
           <div class="controlLine">
             <label for="numDist">Number of districts</label>
@@ -81,6 +105,5 @@
       </div>
     </div>
   </body>
-  <script src="./index.js">
-  </script>
+  <script src="./index.js"></script>
 </html>

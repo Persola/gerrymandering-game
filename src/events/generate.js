@@ -5,6 +5,7 @@ import restartTimer from './restart-timer';
 import updateInvalidDistricts from '../update-state/update-invalid-districts';
 import updateOrigVoters from '../update-state/update-orig-voters';
 import updateMapConfigFromInputs from '../update-state/update-map-config-from-inputs';
+import renderModal from '../render/render-modal';
 import renderMap from '../render/render-map';
 import renderDistrictReport from '../render/render-district-report';
 import renderCurrentHouseReport from '../render/render-current-house-report';
@@ -14,10 +15,12 @@ import generateVoters from '../generate-state/generate-voters';
 import updateDistrictCounts from '../update-state/update-district-counts';
 
 export default ($, mapConfig, appState) => {
+  // renderModal($, { open: true });
+
   updateMapConfigFromInputs($, mapConfig);
 
   if (mapConfig.numDistricts > Object.keys(DIST_ID_TO_COLOR).length) {
-    throw('I need more colors (add to DIST_ID_TO_COLOR)');
+    throw ('I need more colors (add to DIST_ID_TO_COLOR)');
   }
 
   generateVoters(

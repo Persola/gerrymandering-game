@@ -516,10 +516,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _util_extract_voter_id__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../util/extract-voter-id */ "./src/util/extract-voter-id.js");
 /* harmony import */ var _render_render_map__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../render/render-map */ "./src/render/render-map.js");
 /* harmony import */ var _render_render_current_house_report__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../render/render-current-house-report */ "./src/render/render-current-house-report.js");
-/* harmony import */ var _update_state_update_state__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../update-state/update-state */ "./src/update-state/update-state.js");
-/* harmony import */ var _util_target_has_class__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../util/target-has-class */ "./src/util/target-has-class.js");
-/* harmony import */ var _map_logic_voter_is_assignable__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../map-logic/voter-is-assignable */ "./src/map-logic/voter-is-assignable.js");
-/* harmony import */ var _update_state_assign_voter_to_district__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../update-state/assign-voter-to-district */ "./src/update-state/assign-voter-to-district.js");
+/* harmony import */ var _render_render_modal__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../render/render-modal */ "./src/render/render-modal.js");
+/* harmony import */ var _update_state_update_state__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../update-state/update-state */ "./src/update-state/update-state.js");
+/* harmony import */ var _util_target_has_class__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../util/target-has-class */ "./src/util/target-has-class.js");
+/* harmony import */ var _map_logic_voter_is_assignable__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../map-logic/voter-is-assignable */ "./src/map-logic/voter-is-assignable.js");
+/* harmony import */ var _update_state_assign_voter_to_district__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../update-state/assign-voter-to-district */ "./src/update-state/assign-voter-to-district.js");
+
 
 
 
@@ -534,27 +536,31 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (($, appState, mapConfig) => {
   return (e) => {
-    if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_7__["default"])('voterAffiliation', e)) {
+    if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_8__["default"])('modalButton', e)) {
+      (0,_render_render_modal__WEBPACK_IMPORTED_MODULE_6__["default"])($, { open: false });
+    } else if (e.target.id === "questionMarkButton") {
+      (0,_render_render_modal__WEBPACK_IMPORTED_MODULE_6__["default"])($, { open: true });
+    } else if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_8__["default"])('voterAffiliation', e)) {
       const clickedVoterId = (0,_util_extract_voter_id__WEBPACK_IMPORTED_MODULE_3__["default"])(e.target.parentElement.getAttribute('data-voter-id'));
       const replacedDistrictId = Number(e.target.parentElement.getAttribute('data-district-id'));
-      if ((0,_map_logic_voter_is_assignable__WEBPACK_IMPORTED_MODULE_8__["default"])(clickedVoterId, appState.selectedDistrictId, replacedDistrictId, appState, mapConfig)) {
-        (0,_update_state_assign_voter_to_district__WEBPACK_IMPORTED_MODULE_9__["default"])(clickedVoterId, appState.selectedDistrictId, appState, mapConfig, $);
+      if ((0,_map_logic_voter_is_assignable__WEBPACK_IMPORTED_MODULE_9__["default"])(clickedVoterId, appState.selectedDistrictId, replacedDistrictId, appState, mapConfig)) {
+        (0,_update_state_assign_voter_to_district__WEBPACK_IMPORTED_MODULE_10__["default"])(clickedVoterId, appState.selectedDistrictId, appState, mapConfig, $);
       }
-    } else if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_7__["default"])('voterSlot', e)) {
-      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_6__["default"])(appState, {
+    } else if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_8__["default"])('voterSlot', e)) {
+      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_7__["default"])(appState, {
         selectedDistrictId: Number(e.target.getAttribute('data-district-id'))
       });
       (0,_dynamic_styles_set_cursor__WEBPACK_IMPORTED_MODULE_1__["default"])($, appState);
-    } else if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_7__["default"])('regenerateButton', e)) {
-      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_6__["default"])(appState, { selectedDistrictId: null });
+    } else if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_8__["default"])('regenerateButton', e)) {
+      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_7__["default"])(appState, { selectedDistrictId: null });
       (0,_dynamic_styles_set_cursor__WEBPACK_IMPORTED_MODULE_1__["default"])($, appState);
       (0,_events_generate__WEBPACK_IMPORTED_MODULE_2__["default"])($, mapConfig, appState);
-      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_6__["default"])(appState, { buttonHighlighted: false });
+      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_7__["default"])(appState, { buttonHighlighted: false });
     } else {
-      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_6__["default"])(appState, { selectedDistrictId: null });
+      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_7__["default"])(appState, { selectedDistrictId: null });
       (0,_dynamic_styles_set_cursor__WEBPACK_IMPORTED_MODULE_1__["default"])($, appState);
     }
-  
+
     (0,_dynamic_styles_apply_dynamic_styles__WEBPACK_IMPORTED_MODULE_0__["default"])($, appState, mapConfig);
     (0,_render_render_map__WEBPACK_IMPORTED_MODULE_4__["default"])($, mapConfig, appState);
     (0,_render_render_current_house_report__WEBPACK_IMPORTED_MODULE_5__["default"])($, appState.districtCounts);
@@ -699,12 +705,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _update_state_update_invalid_districts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../update-state/update-invalid-districts */ "./src/update-state/update-invalid-districts.js");
 /* harmony import */ var _update_state_update_orig_voters__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../update-state/update-orig-voters */ "./src/update-state/update-orig-voters.js");
 /* harmony import */ var _update_state_update_map_config_from_inputs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../update-state/update-map-config-from-inputs */ "./src/update-state/update-map-config-from-inputs.js");
-/* harmony import */ var _render_render_map__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../render/render-map */ "./src/render/render-map.js");
-/* harmony import */ var _render_render_district_report__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../render/render-district-report */ "./src/render/render-district-report.js");
-/* harmony import */ var _render_render_current_house_report__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../render/render-current-house-report */ "./src/render/render-current-house-report.js");
-/* harmony import */ var _render_render_orig_house_report__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../render/render-orig-house-report */ "./src/render/render-orig-house-report.js");
-/* harmony import */ var _generate_state_generate_voters__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../generate-state/generate-voters */ "./src/generate-state/generate-voters.js");
-/* harmony import */ var _update_state_update_district_counts__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../update-state/update-district-counts */ "./src/update-state/update-district-counts.js");
+/* harmony import */ var _render_render_modal__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../render/render-modal */ "./src/render/render-modal.js");
+/* harmony import */ var _render_render_map__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../render/render-map */ "./src/render/render-map.js");
+/* harmony import */ var _render_render_district_report__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../render/render-district-report */ "./src/render/render-district-report.js");
+/* harmony import */ var _render_render_current_house_report__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../render/render-current-house-report */ "./src/render/render-current-house-report.js");
+/* harmony import */ var _render_render_orig_house_report__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../render/render-orig-house-report */ "./src/render/render-orig-house-report.js");
+/* harmony import */ var _generate_state_generate_voters__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../generate-state/generate-voters */ "./src/generate-state/generate-voters.js");
+/* harmony import */ var _update_state_update_district_counts__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../update-state/update-district-counts */ "./src/update-state/update-district-counts.js");
+
 
 
 
@@ -721,13 +729,15 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (($, mapConfig, appState) => {
+  // renderModal($, { open: true });
+
   (0,_update_state_update_map_config_from_inputs__WEBPACK_IMPORTED_MODULE_6__["default"])($, mapConfig);
 
   if (mapConfig.numDistricts > Object.keys(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"]).length) {
-    throw('I need more colors (add to DIST_ID_TO_COLOR)');
+    throw ('I need more colors (add to DIST_ID_TO_COLOR)');
   }
 
-  (0,_generate_state_generate_voters__WEBPACK_IMPORTED_MODULE_11__["default"])(
+  (0,_generate_state_generate_voters__WEBPACK_IMPORTED_MODULE_12__["default"])(
     appState.voters,
     mapConfig,
     mapConfig.rootTotalVoters(),
@@ -735,15 +745,15 @@ __webpack_require__.r(__webpack_exports__);
     mapConfig.rootNumVotersPerDistrict()
   );
   (0,_update_state_update_orig_voters__WEBPACK_IMPORTED_MODULE_5__["default"])(appState);
-  (0,_update_state_update_district_counts__WEBPACK_IMPORTED_MODULE_12__["default"])(appState, mapConfig);
+  (0,_update_state_update_district_counts__WEBPACK_IMPORTED_MODULE_13__["default"])(appState, mapConfig);
   (0,_update_state_update_invalid_districts__WEBPACK_IMPORTED_MODULE_4__["default"])(appState, mapConfig);
 
-  (0,_render_render_orig_house_report__WEBPACK_IMPORTED_MODULE_10__["default"])($, appState.origVoters, appState.districtCounts);
-  (0,_render_render_current_house_report__WEBPACK_IMPORTED_MODULE_9__["default"])($, appState.districtCounts);
-  (0,_render_render_district_report__WEBPACK_IMPORTED_MODULE_8__["default"])(appState, $);
+  (0,_render_render_orig_house_report__WEBPACK_IMPORTED_MODULE_11__["default"])($, appState.origVoters, appState.districtCounts);
+  (0,_render_render_current_house_report__WEBPACK_IMPORTED_MODULE_10__["default"])($, appState.districtCounts);
+  (0,_render_render_district_report__WEBPACK_IMPORTED_MODULE_9__["default"])(appState, $);
 
   (0,_dynamic_styles_apply_dynamic_styles__WEBPACK_IMPORTED_MODULE_2__["default"])($, appState, mapConfig);
-  (0,_render_render_map__WEBPACK_IMPORTED_MODULE_7__["default"])($, mapConfig, appState);
+  (0,_render_render_map__WEBPACK_IMPORTED_MODULE_8__["default"])($, mapConfig, appState);
   (0,_dynamic_styles_set_cursor__WEBPACK_IMPORTED_MODULE_1__["default"])($, appState);
 
   (0,_restart_timer__WEBPACK_IMPORTED_MODULE_3__["default"])($, mapConfig);
@@ -1197,6 +1207,28 @@ __webpack_require__.r(__webpack_exports__);
     ),
     $('#map')
   );
+});
+
+
+/***/ }),
+
+/***/ "./src/render/render-modal.js":
+/*!************************************!*\
+  !*** ./src/render/render-modal.js ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (($, option) => {
+  if (!(typeof option.open) === "boolean") {
+    throw new Error("Invalid modal rendering option");
+  }
+
+  $('#modal').style.visibility = option.open ? 'visible' : 'hidden';
+  $('#modalOverlay').style.visibility = option.open ? 'visible' : 'hidden';
 });
 
 

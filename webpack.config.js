@@ -3,7 +3,7 @@ const path = require('path');
 const webpack = require('webpack');
 
 module.exports = {
-  entry:  './src/index.js',
+  entry: './src/index.js',
   target: 'web',
   mode: 'development',
   output: {
