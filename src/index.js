@@ -1,7 +1,7 @@
 import mapConfig from './data/initial-map-config';
 import appState from './data/initial-app-state';
 import createOnPointerMove from './events/create-on-pointer-move';
-import createOnChange from './events/create-on-change';
+import createOnChange from './events/create-on-form-update';
 import createOnClick from './events/create-on-click';
 import generate from './events/generate';
 

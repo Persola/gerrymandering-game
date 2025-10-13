@@ -21,8 +21,9 @@ export default ($, appState, mapConfig) => {
         appState,
         mapConfig
       )
-      ? e.target.parentNode
-      : null;
+        ? e.target.parentNode
+        : null;
+
       renderAssignableIndicator($, hoveredSlot);
       renderDistrictReport(appState, $);
       applyDynamicStyles($, appState, mapConfig);

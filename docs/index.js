@@ -500,56 +500,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./src/events/create-on-change.js":
-/*!****************************************!*\
-  !*** ./src/events/create-on-change.js ***!
-  \****************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _dynamic_styles_apply_dynamic_styles__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dynamic-styles/apply-dynamic-styles */ "./src/dynamic-styles/apply-dynamic-styles.js");
-/* harmony import */ var _util_target_has_class__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../util/target-has-class */ "./src/util/target-has-class.js");
-/* harmony import */ var _update_state_update_party_colors__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../update-state/update-party-colors */ "./src/update-state/update-party-colors.js");
-/* harmony import */ var _update_state_update_state__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../update-state/update-state */ "./src/update-state/update-state.js");
-
-
-
-
-
-const sigDigs = 8;
-const factor = 10**sigDigs;
-
-const oneMinus = (firstValue) => {
-  return (
-    factor
-    - factor * firstValue
-  ) / factor;
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (($, appState, mapConfig) => {
-  return (e) => {
-    if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_1__["default"])('partyColorPicker', e)) {
-      (0,_update_state_update_party_colors__WEBPACK_IMPORTED_MODULE_2__["default"])($, appState, mapConfig, e);
-    } else if (e.target.id === 'percentParty0') {
-      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_3__["default"])(appState, {buttonHighlighted: true});
-      $('#percentParty1').value = oneMinus(Number($('#percentParty0').value));
-    } else if (e.target.id === 'percentParty1') {
-      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_3__["default"])(appState, {buttonHighlighted: true});
-      $('#percentParty0').value = oneMinus(Number($('#percentParty1').value));
-    } else if (['numDist', 'votersPerDist'].includes(e.target.id)) {
-      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_3__["default"])(appState, {buttonHighlighted: true});
-    }
-
-    (0,_dynamic_styles_apply_dynamic_styles__WEBPACK_IMPORTED_MODULE_0__["default"])($, appState, mapConfig);
-  }
-});
-
-
-/***/ }),
-
 /***/ "./src/events/create-on-click.js":
 /*!***************************************!*\
   !*** ./src/events/create-on-click.js ***!
@@ -614,6 +564,56 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./src/events/create-on-form-update.js":
+/*!*********************************************!*\
+  !*** ./src/events/create-on-form-update.js ***!
+  \*********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _dynamic_styles_apply_dynamic_styles__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dynamic-styles/apply-dynamic-styles */ "./src/dynamic-styles/apply-dynamic-styles.js");
+/* harmony import */ var _util_target_has_class__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../util/target-has-class */ "./src/util/target-has-class.js");
+/* harmony import */ var _update_state_update_party_colors__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../update-state/update-party-colors */ "./src/update-state/update-party-colors.js");
+/* harmony import */ var _update_state_update_state__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../update-state/update-state */ "./src/update-state/update-state.js");
+
+
+
+
+
+const sigDigs = 8;
+const factor = 10**sigDigs;
+
+const oneMinus = (firstValue) => {
+  return (
+    factor
+    - factor * firstValue
+  ) / factor;
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (($, appState, mapConfig) => {
+  return (e) => {
+    if ((0,_util_target_has_class__WEBPACK_IMPORTED_MODULE_1__["default"])('partyColorPicker', e)) {
+      (0,_update_state_update_party_colors__WEBPACK_IMPORTED_MODULE_2__["default"])($, appState, mapConfig, e);
+    } else if (e.target.id === 'percentParty0') {
+      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_3__["default"])(appState, {buttonHighlighted: true});
+      $('#percentParty1').value = oneMinus(Number($('#percentParty0').value));
+    } else if (e.target.id === 'percentParty1') {
+      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_3__["default"])(appState, {buttonHighlighted: true});
+      $('#percentParty0').value = oneMinus(Number($('#percentParty1').value));
+    } else if (['numDist', 'votersPerDist'].includes(e.target.id)) {
+      (0,_update_state_update_state__WEBPACK_IMPORTED_MODULE_3__["default"])(appState, {buttonHighlighted: true});
+    }
+
+    (0,_dynamic_styles_apply_dynamic_styles__WEBPACK_IMPORTED_MODULE_0__["default"])($, appState, mapConfig);
+  }
+});
+
+
+/***/ }),
+
 /***/ "./src/events/create-on-pointer-move.js":
 /*!**********************************************!*\
   !*** ./src/events/create-on-pointer-move.js ***!
@@ -656,8 +656,9 @@ __webpack_require__.r(__webpack_exports__);
         appState,
         mapConfig
       )
-      ? e.target.parentNode
-      : null;
+        ? e.target.parentNode
+        : null;
+
       (0,_render_render_assignable_indicator__WEBPACK_IMPORTED_MODULE_4__["default"])($, hoveredSlot);
       (0,_render_render_district_report__WEBPACK_IMPORTED_MODULE_3__["default"])(appState, $);
       (0,_dynamic_styles_apply_dynamic_styles__WEBPACK_IMPORTED_MODULE_1__["default"])($, appState, mapConfig);
@@ -1743,7 +1744,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./data/initial-map-config */ "./src/data/initial-map-config.js");
 /* harmony import */ var _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./data/initial-app-state */ "./src/data/initial-app-state.js");
 /* harmony import */ var _events_create_on_pointer_move__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./events/create-on-pointer-move */ "./src/events/create-on-pointer-move.js");
-/* harmony import */ var _events_create_on_change__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./events/create-on-change */ "./src/events/create-on-change.js");
+/* harmony import */ var _events_create_on_form_update__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./events/create-on-form-update */ "./src/events/create-on-form-update.js");
 /* harmony import */ var _events_create_on_click__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./events/create-on-click */ "./src/events/create-on-click.js");
 /* harmony import */ var _events_generate__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./events/generate */ "./src/events/generate.js");
 
@@ -1757,7 +1758,7 @@ const $ = document.querySelector.bind(document);
 const $$ = document.querySelectorAll.bind(document);
 
 document.body.onpointermove = (0,_events_create_on_pointer_move__WEBPACK_IMPORTED_MODULE_2__["default"])($, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"]);
-document.body.onchange = (0,_events_create_on_change__WEBPACK_IMPORTED_MODULE_3__["default"])($, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"]);
+document.body.onchange = (0,_events_create_on_form_update__WEBPACK_IMPORTED_MODULE_3__["default"])($, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"]);
 document.body.onclick = (0,_events_create_on_click__WEBPACK_IMPORTED_MODULE_4__["default"])($, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"]);
 
 window.onload = (e) => {
